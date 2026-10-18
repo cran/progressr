@@ -196,6 +196,24 @@ colorization. To re-enable coloring for <strong>crayon</strong>, set the same
 <p>The technical reason for <strong>cli</strong> and <strong>crayon</strong> disabling coloring, is
 that the <strong>progressr</strong> package buffers standard output using a sink,
 which these packages consider to be mono-color only.</p>
+<h3>Delayed progress updates due to file-system buffering</h3>
+<p>When an R script is run non-interactively with its standard output
+redirected to a file, e.g. via a batch scheduler like Slurm (<code>sbatch script.sh &gt; slurm.out</code>), progress updates may appear to &quot;freeze&quot; for a
+long time and then show up all at once. This is a behavior of the
+system on which R runs, and is not something that R or <strong>progressr</strong>
+controls.</p>
+<p>An alternative way to monitor progress on such systems is to use the
+more limited <a href="https://progressr.futureverse.org/reference/handler_filesize.html"><code>handler_filesize()</code></a> progress handler. It
+reports on progress via the <em>size</em> of a dedicated file:</p>
+<pre><code class="language-r">handlers(handler_filesize(file = &quot;slurm.progress&quot;))
+</code></pre>
+<p>To monitor the progress, one can check the file size of that file,
+e.g.</p>
+<pre><code class="language-sh">$ ls -l slurm.progress
+-rw-rw-r-- 1 alice alice 68 Dec 21 12:13 slurm.progress
+                         ^
+                         +-- = 68% progress
+</code></pre>
 <h2>Known Issues</h2>
 <h3>RStudio bug #16331: Setting global progressr handlers during startup does not work</h3>
 <p>Setting the global progressr handler in <code>~/.Rprofile</code> does <em>not</em> work
