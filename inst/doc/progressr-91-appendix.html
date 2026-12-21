@@ -119,9 +119,9 @@ might become clogged up if progress updates are too frequent.</p>
 <p>It is <em>not</em> possible to call <code>handlers(global = TRUE)</code> in all
 circumstances.  For example, it cannot be called within <code>tryCatch()</code>
 and <code>withCallingHandlers()</code>;</p>
-<pre><code class="language-r">&gt; tryCatch(handlers(global = TRUE), error = identity)
-Error in globalCallingHandlers(NULL) :
-  should not be called with handlers on the stack
+<pre><code class="language-r">tryCatch(handlers(global = TRUE), error = identity)
+#&gt; Error in globalCallingHandlers(NULL) :
+#&gt;   should not be called with handlers on the stack
 </code></pre>
 <p>This is not a bug - neither in <strong>progressr</strong> nor in R itself. It's due
 to a conservative design on how <em>global</em> calling handlers should work
@@ -136,8 +136,8 @@ e.g. <code>.onLoad()</code> or <code>.onAttach()</code>.</p>
 inside package vignettes and dynamic documents such as Rmarkdown.  In
 such cases, the global progress handler has to be enabled <em>prior</em> to
 processing the document, e.g.</p>
-<pre><code class="language-r">&gt; progressr::handlers(global = TRUE)
-&gt; rmarkdown::render(&quot;input.Rmd&quot;)
+<pre><code class="language-r">progressr::handlers(global = TRUE)
+rmarkdown::render(&quot;input.Rmd&quot;)
 </code></pre>
 <h3>A progressor cannot be created in the global environment</h3>
 <p>It is not possible to create a progressor in the global environment,
@@ -292,15 +292,14 @@ progress is reported or not.</p>
 <p>Currently, when using Positron (e.g. Positron 2025.09.0), any
 <code>message()</code> output adds an extra newline before the <em>final</em> progress
 step is reported, e.g.</p>
-<pre><code class="language-r">&gt; progressr::handlers(&quot;cli&quot;, global = TRUE)
-&gt; y &lt;- progressr::slow_sum_p(1:5, message = TRUE)
-M: Added value 1
-M: Added value 2
-M: Added value 3
-M: Added value 4
-
-M: Added value 5
-&gt; 
+<pre><code class="language-r">progressr::handlers(&quot;cli&quot;, global = TRUE)
+y &lt;- progressr::slow_sum_p(1:5, message = TRUE)
+#&gt; M: Added value 1
+#&gt; M: Added value 2
+#&gt; M: Added value 3
+#&gt; M: Added value 4
+#&gt;
+#&gt; M: Added value 5
 </code></pre>
 <p>I do not fully understand the reason for this, but I hope we can get
 to the bottom of it and fix it, either in <strong>progressr</strong> or in
@@ -313,10 +312,9 @@ a limitation in Jupyter, this default does not work there. The reason is
 that <a href="https://github.com/futureverse/progressr/issues/170">Jupyter silently
 drops</a> any output
 sent to stderr, e.g.</p>
-<pre><code class="language-r">&gt; cat(&quot;hello stderr\n&quot;, file = stderr())
-&gt; cat(&quot;hello stdout\n&quot;, file = stdout())
-hello stdout
-&gt;
+<pre><code class="language-r">cat(&quot;hello stderr\n&quot;, file = stderr())
+cat(&quot;hello stdout\n&quot;, file = stdout())
+#&gt; hello stdout
 </code></pre>
 <p>If we try the following</p>
 <pre><code class="language-r">library(progressr)
@@ -348,15 +346,13 @@ y &lt;- slow_sum_p(1:20)
 <p>Jupyter has other outputting issues. Specifically, Jupyter <a href="https://github.com/IRkernel/IRkernel/issues/732">injects an
 <em>extra</em> newline at the end of every
 message</a>, e.g.</p>
-<pre><code class="language-r">&gt; message(&quot;abc&quot;, appendLF = FALSE); message(&quot;def&quot;, appendLF = FALSE)
-abc
-def
-&gt; message(&quot;abc&quot;); message(&quot;def&quot;)
-abc
-
-def
-
-&gt;
+<pre><code class="language-r">message(&quot;abc&quot;, appendLF = FALSE); message(&quot;def&quot;, appendLF = FALSE)
+#&gt; abc
+#&gt; def
+message(&quot;abc&quot;); message(&quot;def&quot;)
+#&gt; abc
+#&gt;
+#&gt; def
 </code></pre>
 <p>This causes any progress framework (e.g. the <strong>progress</strong> package)
 that reports via messages to render progress output very poorly or not

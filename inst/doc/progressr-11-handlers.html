@@ -113,10 +113,9 @@ equally well be communicated via audio. For example, using:</p>
 <pre><code class="language-r">handlers(&quot;beepr&quot;)
 </code></pre>
 <p>will present itself as sounds played at the beginning, while progressing, and at the end (using different <strong><a href="https://cran.r-project.org/package=beepr">beepr</a></strong> sounds).  There will be <em>no</em> output written to the terminal;</p>
-<pre><code class="language-r">&gt; y &lt;- slow_sum_p(1:10)
-&gt; y
-[1] 55
-&gt;
+<pre><code class="language-r">y &lt;- slow_sum_p(1:10)
+y
+#&gt; [1] 55
 </code></pre>
 <h2>Concurrent auditory and visual progress updates</h2>
 <p>It is possible to have multiple progress handlers presenting progress

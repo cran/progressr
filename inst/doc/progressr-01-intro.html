@@ -185,24 +185,23 @@ and, importantly, might not even be possible for end users to do
 (e.g. they call a package function that in turn calls the progress
 reporting function of interest).</p>
 <p>Now, if we call this function, without further settings:</p>
-<pre><code class="language-r">&gt; y &lt;- slow_sum_p(1:10)
-&gt; y
-[1] 55
-&gt;
+<pre><code class="language-r">y &lt;- slow_sum_p(1:10)
+y
+#&gt; [1] 55
 </code></pre>
 <p>the default is that there will be <em>no</em> progress updates. To get
 progress updates, we need to request them to be &quot;handled&quot;, which we do
 by:</p>
-<pre><code class="language-r">&gt; progressr::handlers(global = TRUE)
+<pre><code class="language-r">progressr::handlers(global = TRUE)
 </code></pre>
 <p>After this, progress will be reported:</p>
-<pre><code class="language-r">&gt; y &lt;- slow_sum_p(1:10)
-  |====================                               |  40%
-&gt; y &lt;- slow_sum_p(10:1)
-  |========================================           |  80%
+<pre><code class="language-r">y &lt;- slow_sum_p(1:10)
+#&gt;   |====================                               |  40%
+y &lt;- slow_sum_p(10:1)
+#&gt;   |========================================           |  80%
 </code></pre>
 <p>To disable reporting again, do:</p>
-<pre><code class="language-r">&gt; handlers(global = FALSE)
+<pre><code class="language-r">handlers(global = FALSE)
 </code></pre>
 <h2>Customizing how progress is reported</h2>
 <p>By default, <strong><a href="https://progressr.futureverse.org">progressr</a></strong> presents progress via the built-in
@@ -265,12 +264,12 @@ reported via <strong>progressr</strong>.  For example, say we have:</p>
 }
 </code></pre>
 <p>we will get:</p>
-<pre><code class="language-r">&gt; library(progressr)
-&gt; handlers(&quot;progress&quot;, global = TRUE)
-&gt; y &lt;- slow_sqrt_p(1:8)
-Calculating the square root of 1
-Calculating the square root of 2
-- [===========&gt;-----------------------------------]  25% x=2
+<pre><code class="language-r">library(progressr)
+handlers(&quot;progress&quot;, global = TRUE)
+y &lt;- slow_sqrt_p(1:8)
+#&gt; Calculating the square root of 1
+#&gt; Calculating the square root of 2
+#&gt; - [===========&gt;-----------------------------------]  25% x=2
 </code></pre>
 <p>This works because <strong>progressr</strong> will briefly buffer any output
 internally and only release it when the next progress update is
@@ -306,18 +305,18 @@ For example, with:</p>
 }
 </code></pre>
 <p>we get</p>
-<pre><code class="language-r">&gt; handlers(&quot;txtprogressbar&quot;)
-&gt; y &lt;- slow_sum_p(1:30)
-Step 5
-Step 10
-  |====================                               |  43%
+<pre><code class="language-r">handlers(&quot;txtprogressbar&quot;)
+y &lt;- slow_sum_p(1:30)
+#&gt; Step 5
+#&gt; Step 10
+#&gt;   |====================                               |  43%
 </code></pre>
 <p>and</p>
-<pre><code class="language-r">&gt; handlers(&quot;progress&quot;)
-&gt; y &lt;- slow_sum_p(1:30)
-Step 5
-Step 10
-/ [===============&gt;-------------------------]  43% Adding 13
+<pre><code class="language-r">handlers(&quot;progress&quot;)
+y &lt;- slow_sum_p(1:30)
+#&gt; Step 5
+#&gt; Step 10
+#&gt; / [===============&gt;-------------------------]  43% Adding 13
 </code></pre>
 </body>
 </html>
